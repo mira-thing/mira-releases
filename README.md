@@ -78,6 +78,7 @@ Flashing is now easier than ever thanks to Terbium's new easier flow. Note Terbi
    - The latest version should already be selected, if not make sure 1.3.0 is selected.  
 5. Press continue and let Terbium finish flashing the device. 
    - Wait ~5-10 minutes. If it errors or the progress bar stalls for more than a few minutes, start again from step 3.
+   - If the Car Thing restarts into a **FASTBOOT** screen and Terbium can't find it (Device Manager shows "Superbird" without a driver), open Terbium's settings (gear icon), turn on **Legacy burn-mode flashing**, then start again from step 2.
 6. When Terbium says flashing is complete, unplug and replug the USB cable.
 
 Updating from 1.1 or newer keeps your Spotify sign-in, settings and Bluetooth pairings, so there is no setup to redo. To start fresh instead, see [Factory reset](#factory-reset).
@@ -198,6 +199,8 @@ To erase everything and start from Spotify sign-in, either pick **Reset** in the
 | Phone says "Couldn't connect" and no internet on Mira | Confirm Bluetooth tethering is actually toggled ON in phone settings |
 | QR appears but never closes after sign-in | Wait ~30s; if still stuck, unplug/replug |
 | Windows: `New-NetNat` errors "Invalid class" | Your system likely doesn't support WinNAT out of the box, try the first method |
+| Flashing: stuck on a FASTBOOT screen, "Superbird" has no driver | In Terbium's settings (gear icon) turn on **Legacy burn-mode flashing**, then flash again from step 2 |
+| Windows: works until the PC restarts, then "plug the Car Thing into a device that has internet" | Windows dropped the sharing. In **Properties -> Sharing**, uncheck and re-check sharing and reselect the Car Thing adapter. To keep it across restarts, run these in an admin PowerShell: `New-ItemProperty -Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\SharedAccess" -Name EnableRebootPersistConnection -Value 1 -PropertyType Dword -Force`, then `Set-Service SharedAccess -StartupType Automatic` |
 
 ---
 
